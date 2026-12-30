@@ -20,26 +20,30 @@ def init_db() -> None:
 
     В демонстрационном режиме записи не создаются и не сохраняются.
     """
-    with get_connection() as connection:
-        connection.execute(
-            """
-            CREATE TABLE IF NOT EXISTS bookings (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                vk_user_id INTEGER NOT NULL,
-                service_name TEXT NOT NULL,
-                specialist_name TEXT,
-                visit_date TEXT,
-                visit_time TEXT,
-                customer_name TEXT,
-                phone TEXT,
-                status TEXT NOT NULL DEFAULT 'new',
-                created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    connection = get_connection()
+    try:
+        with connection:
+            connection.execute(
+                """
+                CREATE TABLE IF NOT EXISTS bookings (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    vk_user_id INTEGER NOT NULL,
+                    service_name TEXT NOT NULL,
+                    specialist_name TEXT,
+                    visit_date TEXT,
+                    visit_time TEXT,
+                    customer_name TEXT,
+                    phone TEXT,
+                    status TEXT NOT NULL DEFAULT 'new',
+                    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+                )
+                """
             )
-            """
-        )
-        connection.execute(
-            """
-            CREATE INDEX IF NOT EXISTS idx_bookings_vk_user_id
-            ON bookings (vk_user_id)
-            """
-        )
+            connection.execute(
+                """
+                CREATE INDEX IF NOT EXISTS idx_bookings_vk_user_id
+                ON bookings (vk_user_id)
+                """
+            )
+    finally:
+        connection.close()
