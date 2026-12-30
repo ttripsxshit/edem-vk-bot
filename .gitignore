@@ -1,6 +1,10 @@
 .venv/
+venv/
 .env
 __pycache__/
-*.pyc
+*.py[cod]
 *.db
+*.sqlite3
 .vkbottle/
+.idea/
+.vscode/
